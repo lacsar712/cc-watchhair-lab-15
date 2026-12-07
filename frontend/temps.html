@@ -21,6 +21,13 @@
       <div id="data-table"></div>
     </section>
     <section class="card">
+      <div class="card-head">
+        <h2>承运读数（温度补偿联读承运集合 · 温补读承运空则红）</h2>
+        <button type="button" id="btn-temp-carrier-refresh" class="btn-mini">刷新承运读数</button>
+      </div>
+      <div id="temp-carrier-box"><span class="muted">加载承运集合…</span></div>
+    </section>
+    <section class="card">
       <h2>本工序写入</h2>
       <form id="action-form" class="grid-form" data-write-only>
         <label>temp_no<input name="temp_no" type="text" required /></label>

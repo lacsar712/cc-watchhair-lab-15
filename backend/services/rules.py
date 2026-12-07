@@ -7,6 +7,12 @@ CHAIN = '机芯入台 → 游丝选配 → 摆轮装校 → 等时性测 → 位
 FORBID = '切向/粗磨/克拉/品位证/回测批/风控尺'
 PRODUCT = 'cc-watchhair-lab'
 
+
+def _rule_hint(title: str, status: str) -> str:
+    """规则提示文案：把本席标题与当前态、主链插值为可读中文（旧版 f-string 误引用未定义 title）。"""
+    return f"{title}当前态={status}；主链={CHAIN}"
+
+
 def rule_movements_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
     """机芯入台入口规则：状态与邻工序对照。"""
     row = row or {}
@@ -18,7 +24,7 @@ def rule_movements_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'movement_in',
         "status": status,
         "default_status": '草稿',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": _rule_hint('机芯入台', status),
     }
 
 def rule_movements_blockers(row: dict[str, Any] | None = None) -> list[str]:
@@ -42,7 +48,7 @@ def rule_hairs_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'hairspring_pick',
         "status": status,
         "default_status": '试配',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": _rule_hint('游丝选配', status),
     }
 
 def rule_hairs_blockers(row: dict[str, Any] | None = None) -> list[str]:
@@ -66,7 +72,7 @@ def rule_balances_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'balance_fit',
         "status": status,
         "default_status": '待校',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": _rule_hint('摆轮装校', status),
     }
 
 def rule_balances_blockers(row: dict[str, Any] | None = None) -> list[str]:
@@ -90,7 +96,7 @@ def rule_isochrons_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'isochron_test',
         "status": status,
         "default_status": '未测',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": _rule_hint('等时性测', status),
     }
 
 def rule_isochrons_blockers(row: dict[str, Any] | None = None) -> list[str]:
@@ -114,7 +120,7 @@ def rule_positions_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'position_test',
         "status": status,
         "default_status": '未稳',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": _rule_hint('位差测', status),
     }
 
 def rule_positions_blockers(row: dict[str, Any] | None = None) -> list[str]:
@@ -138,7 +144,7 @@ def rule_temps_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'temp_comp',
         "status": status,
         "default_status": '未齐',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": _rule_hint('温度补偿', status),
     }
 
 def rule_temps_blockers(row: dict[str, Any] | None = None) -> list[str]:
@@ -162,7 +168,7 @@ def rule_rates_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'rate_run',
         "status": status,
         "default_status": '待走',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": _rule_hint('走时走字', status),
     }
 
 def rule_rates_blockers(row: dict[str, Any] | None = None) -> list[str]:
@@ -186,7 +192,7 @@ def rule_certs_entry(row: dict[str, Any] | None = None) -> dict[str, Any]:
         "table": 'final_cert',
         "status": status,
         "default_status": '草稿',
-        "hint": f"{title}当前态={{status}}；主链={{CHAIN}}",
+        "hint": _rule_hint('出厂检定签', status),
     }
 
 def rule_certs_blockers(row: dict[str, Any] | None = None) -> list[str]:
@@ -218,4 +224,3 @@ def rules_bundle() -> dict[str, Any]:
         "forbid": FORBID,
         "entries": all_rule_entries(),
     }
-

@@ -17,8 +17,21 @@
     </header>
     <div id="flash-bar" class="flash hidden"></div>
     <section class="card">
-      <div class="card-head"><h2>在仓数据</h2><button type="button" id="btn-refresh">刷新</button></div>
+      <div class="card-head"><h2>在仓数据（走字活表 rate_run，仍可改）</h2><button type="button" id="btn-refresh">刷新</button></div>
       <div id="data-table"></div>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <h2>放行集合口径（走字席联读 · 活表可改但不进放行）</h2>
+        <button type="button" id="btn-rates-ship-refresh" class="btn-mini">刷新联读</button>
+      </div>
+      <div id="rates-ship-box"><span class="muted">加载放行账册…</span></div>
+      <div class="row" style="margin-top:10px;align-items:flex-end">
+        <label style="max-width:160px">活表 rate id<input id="rate-status-id" type="number" min="1" placeholder="rate_run.id" /></label>
+        <label style="max-width:200px">刷活表状态<input id="rate-status-val" type="text" placeholder="如 已完成 / 已签发" /></label>
+        <button type="button" id="btn-rate-status" class="btn-mini">刷活表状态（只改活表，不动放行集）</button>
+      </div>
+      <pre id="rates-ship-out" class="mono" style="margin-top:10px"></pre>
     </section>
     <section class="card">
       <h2>本工序写入</h2>

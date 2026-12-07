@@ -1,6 +1,7 @@
 /* 钟表游丝校准台 */
 :root{
   --bg:#16181c;--panel:#22262c;--accent:#c0a46a;--text:#ece8df;--muted:#a39a88;--line:#3a3f48;
+  --red:#d9534f;--green:#8fd17a;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text)}
@@ -11,6 +12,7 @@ body{margin:0;font-family:"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 label{display:flex;flex-direction:column;gap:4px;font-size:13px}
 input,button,select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#00000022;color:var(--text)}
 button{cursor:pointer;background:var(--accent);color:#1a120c;border:none;font-weight:600}
+button:disabled{opacity:.45;cursor:not-allowed}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
 .flash{padding:8px 10px;border-radius:8px;background:#00000033;margin:8px 0}
@@ -20,6 +22,8 @@ th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
 .chip{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px}
 .chip.ok{border-color:var(--accent);color:var(--accent)}
 .chip.warn{border-color:#d08a5a;color:#d08a5a}
+.chip.red{border-color:var(--red);color:#ff9a96}
+.chip.green{border-color:var(--green);color:var(--green)}
 .login-shell{min-height:100vh;display:grid!important;grid-template-columns:1fr!important;place-items:center}
 .login-card{width:min(420px,92vw);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;box-shadow:0 12px 40px rgba(0,0,0,.28)}
 .login-card h1{margin:0 0 8px;font-size:1.55rem}
@@ -32,3 +36,24 @@ body:not(.login-shell){display:grid;grid-template-columns:200px 1fr}
 .timeline a.active{border-left-color:var(--accent);color:var(--accent)}
 .brand{display:block;font-weight:700;color:var(--accent);margin:0 0 14px 8px}
 
+/* 南糯出厂放行 · 三捆死灯态与放行台 */
+.lamp{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);font-size:12px;margin:2px 6px 2px 0;white-space:nowrap}
+.lamp i{width:9px;height:9px;border-radius:50%;background:#6b4242;display:inline-block;flex:none}
+.lamp.on{border-color:var(--green);color:var(--green)}
+.lamp.on i{background:var(--green);box-shadow:0 0 8px var(--green)}
+.lamp.off{border-color:#8a4a4a;color:#e08a8a}
+.lamp.off i{background:var(--red);box-shadow:0 0 6px rgba(217,83,79,.7)}
+.ship-summary{font-size:13px;line-height:1.9}
+.ship-card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;background:#00000022}
+.ship-card h3{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.ship-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:8px 0}
+.ship-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn-mini{padding:7px 12px;font-size:12px;border-radius:8px}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn-red{background:#8a4a4a;color:#fff}
+.miss-line{color:#ff9a96;font-size:12px;margin-top:6px}
+.ok-line{color:var(--green);font-size:12px;margin-top:6px}
+.review-item{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.review-item:last-child{border-bottom:none}
+.intent-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.carrier-read{display:flex;flex-direction:column;gap:6px;font-size:13px}

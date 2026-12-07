@@ -11,32 +11,69 @@
   <div class="page-main">
 
     <header>
-      <h1>出厂检定签</h1>
+      <h1>出厂检定签 · 南糯出厂放行</h1>
       <p class="muted">机芯入台 → 游丝选配 → 摆轮装校 → 等时性测 → 位差测 → 温度补偿 → 走时走字 → 出厂检定签</p>
       <p id="session-banner" class="muted">加载会话…</p>
     </header>
     <div id="flash-bar" class="flash hidden"></div>
+
     <section class="card">
-      <div class="card-head"><h2>在仓数据</h2><button type="button" id="btn-refresh">刷新</button></div>
+      <div class="card-head">
+        <h2>出厂放行台（签章 · 承运单号 · 封箱指纹 捆死）</h2>
+        <button type="button" id="btn-ship-refresh" class="btn-mini">刷新灯态</button>
+      </div>
+      <p id="ship-summary" class="ship-summary muted">加载放行账册…</p>
+      <p class="muted" style="font-size:12px">
+        规则：三要素齐（签章已签发 + 承运单号 + 封箱指纹）才准正式放行；缺一即整笔回滚，放行条数不增，签章不亮冒充已放行。
+        同一签并发双请求只落一单。
+      </p>
+      <div id="ship-cards"></div>
+    </section>
+
+    <section class="card">
+      <h2>切流账册物化包（乙案 · 放行意图，正式侧先不落）</h2>
+      <p class="muted" style="font-size:12px">
+        「登记放行意图」把当前签与关联活走字快照沉为物化包（活表后续可改、归档层冻结、不进放行）；
+        承运补齐后在下方「升正」走同一三捆死门闩落正式账。
+      </p>
+      <div id="intent-list" class="carrier-read"><span class="muted">加载中…</span></div>
+    </section>
+
+    <section class="card">
+      <h2>详情写出（缺承运或指纹）</h2>
+      <p class="muted" style="font-size:12px">在放行台点某签的「详情/复核」，此处写出该签三灯与缺项。</p>
+      <pre id="cert-detail-out" class="mono">尚未选择检定签。</pre>
+    </section>
+
+    <section class="card">
+      <h2>复核队列（列表 / 详情 / 复核 三面同缺）</h2>
+      <div id="review-box"><span class="muted">加载中…</span></div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>签发列表（certs 原始账）</h2><button type="button" id="btn-refresh">刷新</button></div>
       <div id="data-table"></div>
     </section>
+
     <section class="card">
-      <h2>本工序写入</h2>
+      <h2>本工序写入（签章席原始口）</h2>
       <form id="action-form" class="grid-form" data-write-only>
         <label>cert_no<input name="cert_no" type="text" required /></label>
         <label>rate_no<input name="rate_no" type="text" required /></label>
-        <label>seal_code<input name="seal_code" type="text" required /></label>
-        <label>status<input name="status" type="text" required /></label>
+        <label>seal_code 签章码<input name="seal_code" type="text" required placeholder="出厂检定签章" /></label>
+        <label>status（草稿/已签发…）<input name="status" type="text" required value="草稿" /></label>
         <label>note<input name="note" type="text" /></label>
         <button type="submit" data-write-only>提交写入</button>
       </form>
+      <p class="muted" style="font-size:12px">写入后在上方放行台点「签章落亮（置已签发）」，再钉承运附页并放行。</p>
     </section>
+
     <section class="card">
       <h2>工序汇总</h2>
       <pre id="summary-box" class="mono"></pre>
     </section>
     <section class="card">
-      <h2>联读</h2>
+      <h2>联读（检定闸：含放行三灯）</h2>
       <div class="row">
         <label>引用键<input id="cross-ref" placeholder="批号/引用" /></label>
         <button type="button" id="btn-cross">联读</button>
